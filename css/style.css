@@ -1,0 +1,596 @@
+/* ==========================================================
+   SortRight – Barangay Ampayon Waste Segregation Portal
+   ITE 10 Final Project (Group 5) – style.css
+   Colors follow the four waste categories:
+   green = compostable, blue = reusable, grey = residual, amber = special
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap");
+
+/* ---------- Design tokens ---------- */
+:root {
+  --ink: #1b2a24;
+  --muted: #4f5f56;
+  --paper: #f6f8f3;
+  --surface: #ffffff;
+  --line: #d6ddd2;
+  --brand: #17594a;
+  --brand-dark: #0e3d33;
+  --brand-tint: #e4f0ea;
+
+  --bio: #3f8a2b;
+  --bio-bg: #dff1d4;
+  --bio-ink: #1c5410;
+
+  --rec: #2a72b8;
+  --rec-bg: #d9e8f7;
+  --rec-ink: #11477d;
+
+  --res: #6b7680;
+  --res-bg: #e4e7ea;
+  --res-ink: #343c43;
+
+  --spec: #e08a12;
+  --spec-bg: #fde7c6;
+  --spec-ink: #6e3d00;
+
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
+  --font-head: "Bricolage Grotesque", "Segoe UI", Verdana, sans-serif;
+
+  --radius: 10px;
+  --max: 1100px;
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  color: var(--brand-dark);
+  margin: 0 0 0.6rem;
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+}
+
+a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--spec);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--brand-dark);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+  color: #fff;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+/* Four-color stripe: one segment per waste category */
+.site-header::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--bio) 0 25%,
+    var(--rec) 25% 50%,
+    var(--res) 50% 75%,
+    var(--spec) 75% 100%
+  );
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--brand-dark);
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.97rem;
+}
+
+.nav-list a:hover {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.nav-list a.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------- Sample data banner ---------- */
+.alert-banner {
+  background: var(--spec-bg);
+  border-bottom: 1px solid #f0cd8f;
+  color: var(--spec-ink);
+  font-size: 0.93rem;
+}
+
+.alert-banner p {
+  margin: 0;
+  padding: 0.6rem 0;
+  max-width: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 3.5rem 0 2.5rem;
+  background: linear-gradient(180deg, var(--brand-tint) 0%, var(--paper) 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--brand-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.hero-text p {
+  font-size: 1.12rem;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.bin-img {
+  justify-self: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+.bin-img img {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--brand-dark);
+  border-color: var(--brand);
+}
+
+.btn-secondary:hover {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 3rem 0;
+}
+
+.section-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-title {
+  margin-bottom: 0.4rem;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+.page-banner {
+  background: var(--brand-dark);
+  color: #fff;
+  padding: 2.5rem 0;
+}
+
+.page-banner h1 {
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+
+.page-banner p {
+  margin: 0;
+  color: #d3e6df;
+  font-size: 1.1rem;
+}
+
+/* ---------- Cards ---------- */
+.card-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card-grid.four-cols {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 6px;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.card p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Top edge matches the category color */
+.card:nth-child(1) { border-top-color: var(--bio); }
+.card:nth-child(2) { border-top-color: var(--rec); }
+.card:nth-child(3) { border-top-color: var(--res); }
+.card:nth-child(4) { border-top-color: var(--spec); }
+
+.card-link {
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 0.25rem;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Category badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 0.7rem;
+}
+
+td .badge {
+  margin-bottom: 0;
+}
+
+.badge-bio  { background: var(--bio-bg);  color: var(--bio-ink); }
+.badge-rec  { background: var(--rec-bg);  color: var(--rec-ink); }
+.badge-res  { background: var(--res-bg);  color: var(--res-ink); }
+.badge-haz,
+.badge-spec { background: var(--spec-bg); color: var(--spec-ink); }
+
+/* ---------- Two-column info boxes ---------- */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.info-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.section:not(.section-alt) .info-box {
+  background: var(--surface);
+}
+
+.sub-heading {
+  margin-top: 1.5rem;
+}
+
+.note {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--spec-bg);
+  border-radius: 8px;
+  color: var(--spec-ink);
+  font-size: 0.93rem;
+}
+
+/* ---------- Lists ---------- */
+.styled-list {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.styled-list li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.2rem;
+}
+
+.styled-list li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+caption {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--brand-dark);
+  border-bottom: 1px solid var(--line);
+}
+
+th,
+td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+thead th {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafbf8;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: var(--brand-tint);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--brand-dark);
+  color: #d3e6df;
+  padding: 1.75rem 0;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+  max-width: none;
+}
+
+.site-footer strong {
+  color: #fff;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .card-grid.four-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .hero {
+    padding: 2.25rem 0 1.75rem;
+  }
+
+  .hero-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bin-img {
+    max-width: 320px;
+  }
+
+  .section {
+    padding: 2.25rem 0;
+  }
+
+  .nav-list {
+    width: 100%;
+  }
+
+  .nav-list a {
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .card-grid.four-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
