@@ -1,0 +1,284 @@
+/* SortRight - Barangay Ampayon waste segregation guide (ITE 10) */
+
+:root {
+  --ink: #1d2a26;
+  --ink-soft: #4a5b55;
+  --paper: #f7faf8;
+  --white: #ffffff;
+  --line: #d5e0db;
+  --brand: #1f6b4a;
+  --brand-dark: #154d35;
+  --bio: #2e8b4f;
+  --rec: #1f6fb2;
+  --res: #5f6b73;
+  --haz: #d9730d;
+  --radius: 10px;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Rockwell", "Roboto Slab", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--haz);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  z-index: 100;
+}
+.skip-link:focus { top: 0; }
+
+/* Header */
+.site-header {
+  background: var(--white);
+  border-bottom: 4px solid var(--brand);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--brand);
+  color: var(--white);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.brand-sub { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-list a:hover { background: #e6f0eb; }
+
+.nav-list a.active { background: var(--brand); color: var(--white); }
+
+/* Sample data banner */
+.alert-banner {
+  background: #fff4d6;
+  border-bottom: 1px solid #ecd48a;
+  font-size: 0.92rem;
+}
+.alert-banner p { margin: 0; padding: 0.6rem 0; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, #e6f0eb 0%, var(--paper) 100%);
+  padding: 3rem 0 2.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--brand-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.15;
+  margin: 1rem 0;
+}
+
+.hero-text p { max-width: 60ch; color: var(--ink-soft); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--brand);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-primary { background: var(--brand); color: var(--white); }
+.btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: var(--white); }
+
+.btn-secondary { background: transparent; color: var(--brand-dark); }
+.btn-secondary:hover { background: var(--brand); color: var(--white); }
+
+.bin-img img {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+}
+
+/* Sections */
+.section { padding: 3rem 0; }
+.section-alt { background: #eaf2ee; padding: 3rem 0; }
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin: 0 0 0.5rem;
+}
+
+.section-intro { margin: 0 0 2rem; color: var(--ink-soft); max-width: 65ch; }
+
+/* Category cards: the top band matches each bin's color */
+.card-grid { display: grid; gap: 1.25rem; }
+.four-cols { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 8px solid var(--res);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.card:has(.badge-bio) { border-top-color: var(--bio); }
+.card:has(.badge-rec) { border-top-color: var(--rec); }
+.card:has(.badge-res) { border-top-color: var(--res); }
+.card:has(.badge-haz) { border-top-color: var(--haz); }
+
+.card h3 { font-family: var(--font-head); font-size: 1.2rem; margin: 0.75rem 0 0.5rem; }
+.card p { margin: 0 0 1rem; font-size: 0.95rem; color: var(--ink-soft); }
+
+.card-link {
+  margin-top: auto;
+  font-weight: 700;
+  text-decoration: none;
+}
+.card-link:hover { text-decoration: underline; }
+
+.badge {
+  align-self: flex-start;
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+.badge-bio { background: var(--bio); }
+.badge-rec { background: var(--rec); }
+.badge-res { background: var(--res); }
+.badge-haz { background: var(--haz); }
+
+/* Info boxes */
+.two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.info-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.info-box h2 { font-family: var(--font-head); font-size: 1.4rem; margin-top: 0; }
+
+.styled-list { margin: 0; padding-left: 1.2rem; }
+.styled-list li { margin-bottom: 0.6rem; }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #dbe6e1; padding: 1.5rem 0; margin-top: 2rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+.footer-inner p { margin: 0; font-size: 0.92rem; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .four-cols { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .hero-grid, .two-col-grid { grid-template-columns: 1fr; }
+  .hero { padding: 2rem 0; }
+}
+
+@media (max-width: 520px) {
+  .four-cols { grid-template-columns: 1fr; }
+  .nav-list { width: 100%; }
+  .nav-list a { padding: 0.5rem 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
